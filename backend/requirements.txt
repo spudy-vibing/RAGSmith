@@ -1,0 +1,66 @@
+# FastAPI and server
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+python-multipart>=0.0.6
+
+# Database
+sqlalchemy[asyncio]>=2.0.25
+asyncpg>=0.29.0
+alembic>=1.13.1
+psycopg2-binary>=2.9.9
+
+# Vector database
+qdrant-client>=1.7.0
+
+# Redis
+redis>=5.0.1
+
+# Neo4j
+neo4j>=5.16.0
+
+# LLM providers
+openai>=1.10.0
+anthropic>=0.18.0
+
+# Pydantic
+pydantic>=2.5.3
+pydantic-settings>=2.1.0
+
+# HTTP client
+httpx>=0.26.0
+
+# NLP and embeddings
+tiktoken>=0.5.2
+sentence-transformers>=2.3.1
+
+# Text processing
+beautifulsoup4>=4.12.3
+lxml>=5.1.0
+spacy>=3.7.2
+
+# BM25 for hybrid search
+rank-bm25>=0.2.2
+
+# Clustering for RAPTOR
+scikit-learn>=1.4.0
+umap-learn>=0.5.5
+hdbscan>=0.8.33
+
+# Task queue
+celery>=5.3.6
+
+# Utilities
+python-dotenv>=1.0.0
+tenacity>=8.2.3
+
+# Testing
+pytest>=8.0.0
+pytest-asyncio>=0.23.3
+pytest-cov>=4.1.0
+httpx>=0.26.0
+
+# Code quality
+black>=24.1.1
+isort>=5.13.2
+mypy>=1.8.0
+ruff>=0.1.14

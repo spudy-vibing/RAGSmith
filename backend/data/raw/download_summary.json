@@ -1,0 +1,457 @@
+{
+  "downloaded": 75,
+  "skipped": 0,
+  "errors": 0,
+  "filings": [
+    {
+      "ticker": "AAPL",
+      "form": "10-K",
+      "date": "2024-11-01",
+      "path": "data/raw/AAPL/0000320193-24-000123/aapl-20240928.htm"
+    },
+    {
+      "ticker": "AAPL",
+      "form": "10-Q",
+      "date": "2024-08-02",
+      "path": "data/raw/AAPL/0000320193-24-000081/aapl-20240629.htm"
+    },
+    {
+      "ticker": "AAPL",
+      "form": "10-Q",
+      "date": "2024-05-03",
+      "path": "data/raw/AAPL/0000320193-24-000069/aapl-20240330.htm"
+    },
+    {
+      "ticker": "AAPL",
+      "form": "10-Q",
+      "date": "2024-02-02",
+      "path": "data/raw/AAPL/0000320193-24-000006/aapl-20231230.htm"
+    },
+    {
+      "ticker": "MSFT",
+      "form": "10-Q",
+      "date": "2024-10-30",
+      "path": "data/raw/MSFT/0000950170-24-118967/msft-20240930.htm"
+    },
+    {
+      "ticker": "MSFT",
+      "form": "10-K",
+      "date": "2024-07-30",
+      "path": "data/raw/MSFT/0000950170-24-087843/msft-20240630.htm"
+    },
+    {
+      "ticker": "MSFT",
+      "form": "10-Q",
+      "date": "2024-04-25",
+      "path": "data/raw/MSFT/0000950170-24-048288/msft-20240331.htm"
+    },
+    {
+      "ticker": "MSFT",
+      "form": "10-Q",
+      "date": "2024-01-30",
+      "path": "data/raw/MSFT/0000950170-24-008814/msft-20231231.htm"
+    },
+    {
+      "ticker": "GOOGL",
+      "form": "10-Q",
+      "date": "2024-10-30",
+      "path": "data/raw/GOOGL/0001652044-24-000118/goog-20240930.htm"
+    },
+    {
+      "ticker": "GOOGL",
+      "form": "10-Q",
+      "date": "2024-07-24",
+      "path": "data/raw/GOOGL/0001652044-24-000079/goog-20240630.htm"
+    },
+    {
+      "ticker": "GOOGL",
+      "form": "10-Q",
+      "date": "2024-04-26",
+      "path": "data/raw/GOOGL/0001652044-24-000053/goog-20240331.htm"
+    },
+    {
+      "ticker": "GOOGL",
+      "form": "10-K",
+      "date": "2024-01-31",
+      "path": "data/raw/GOOGL/0001652044-24-000022/goog-20231231.htm"
+    },
+    {
+      "ticker": "AMZN",
+      "form": "10-Q",
+      "date": "2024-11-01",
+      "path": "data/raw/AMZN/0001018724-24-000161/amzn-20240930.htm"
+    },
+    {
+      "ticker": "AMZN",
+      "form": "10-Q",
+      "date": "2024-08-02",
+      "path": "data/raw/AMZN/0001018724-24-000130/amzn-20240630.htm"
+    },
+    {
+      "ticker": "AMZN",
+      "form": "10-Q",
+      "date": "2024-05-01",
+      "path": "data/raw/AMZN/0001018724-24-000083/amzn-20240331.htm"
+    },
+    {
+      "ticker": "AMZN",
+      "form": "10-K",
+      "date": "2024-02-02",
+      "path": "data/raw/AMZN/0001018724-24-000008/amzn-20231231.htm"
+    },
+    {
+      "ticker": "META",
+      "form": "10-Q",
+      "date": "2024-10-31",
+      "path": "data/raw/META/0001326801-24-000081/meta-20240930.htm"
+    },
+    {
+      "ticker": "META",
+      "form": "10-Q",
+      "date": "2024-08-01",
+      "path": "data/raw/META/0001326801-24-000069/meta-20240630.htm"
+    },
+    {
+      "ticker": "META",
+      "form": "10-Q",
+      "date": "2024-04-25",
+      "path": "data/raw/META/0001326801-24-000049/meta-20240331.htm"
+    },
+    {
+      "ticker": "NVDA",
+      "form": "10-Q",
+      "date": "2024-11-20",
+      "path": "data/raw/NVDA/0001045810-24-000316/nvda-20241027.htm"
+    },
+    {
+      "ticker": "NVDA",
+      "form": "10-Q",
+      "date": "2024-08-28",
+      "path": "data/raw/NVDA/0001045810-24-000264/nvda-20240728.htm"
+    },
+    {
+      "ticker": "NVDA",
+      "form": "10-Q",
+      "date": "2024-05-29",
+      "path": "data/raw/NVDA/0001045810-24-000124/nvda-20240428.htm"
+    },
+    {
+      "ticker": "NVDA",
+      "form": "10-K",
+      "date": "2024-02-21",
+      "path": "data/raw/NVDA/0001045810-24-000029/nvda-20240128.htm"
+    },
+    {
+      "ticker": "BRK-B",
+      "form": "10-Q",
+      "date": "2024-11-04",
+      "path": "data/raw/BRK-B/0000950170-24-120241/brka-20240930.htm"
+    },
+    {
+      "ticker": "BRK-B",
+      "form": "10-Q",
+      "date": "2024-08-05",
+      "path": "data/raw/BRK-B/0000950170-24-090305/brka-20240630.htm"
+    },
+    {
+      "ticker": "BRK-B",
+      "form": "10-Q",
+      "date": "2024-05-06",
+      "path": "data/raw/BRK-B/0000950170-24-053185/brka-20240331.htm"
+    },
+    {
+      "ticker": "BRK-B",
+      "form": "10-K",
+      "date": "2024-02-26",
+      "path": "data/raw/BRK-B/0000950170-24-019719/brka-20231231.htm"
+    },
+    {
+      "ticker": "V",
+      "form": "10-K",
+      "date": "2024-11-13",
+      "path": "data/raw/V/0001403161-24-000058/v-20240930.htm"
+    },
+    {
+      "ticker": "V",
+      "form": "10-Q",
+      "date": "2024-07-24",
+      "path": "data/raw/V/0001403161-24-000041/v-20240630.htm"
+    },
+    {
+      "ticker": "V",
+      "form": "10-Q",
+      "date": "2024-04-24",
+      "path": "data/raw/V/0001403161-24-000030/v-20240331.htm"
+    },
+    {
+      "ticker": "V",
+      "form": "10-Q",
+      "date": "2024-01-26",
+      "path": "data/raw/V/0001403161-24-000016/v-20231231.htm"
+    },
+    {
+      "ticker": "MA",
+      "form": "10-Q",
+      "date": "2024-10-31",
+      "path": "data/raw/MA/0001141391-24-000202/ma-20240930.htm"
+    },
+    {
+      "ticker": "MA",
+      "form": "10-Q",
+      "date": "2024-07-31",
+      "path": "data/raw/MA/0001141391-24-000161/ma-20240630.htm"
+    },
+    {
+      "ticker": "MA",
+      "form": "10-Q",
+      "date": "2024-05-01",
+      "path": "data/raw/MA/0001141391-24-000087/ma-20240331.htm"
+    },
+    {
+      "ticker": "MA",
+      "form": "10-K",
+      "date": "2024-02-13",
+      "path": "data/raw/MA/0001141391-24-000022/ma-20231231.htm"
+    },
+    {
+      "ticker": "UNH",
+      "form": "10-Q",
+      "date": "2024-11-04",
+      "path": "data/raw/UNH/0000731766-24-000323/unh-20240930.htm"
+    },
+    {
+      "ticker": "UNH",
+      "form": "10-Q",
+      "date": "2024-08-09",
+      "path": "data/raw/UNH/0000731766-24-000262/unh-20240630.htm"
+    },
+    {
+      "ticker": "UNH",
+      "form": "10-Q",
+      "date": "2024-05-09",
+      "path": "data/raw/UNH/0000731766-24-000155/unh-20240331.htm"
+    },
+    {
+      "ticker": "UNH",
+      "form": "10-K",
+      "date": "2024-02-28",
+      "path": "data/raw/UNH/0000731766-24-000081/unh-20231231.htm"
+    },
+    {
+      "ticker": "JNJ",
+      "form": "10-Q",
+      "date": "2024-10-23",
+      "path": "data/raw/JNJ/0000200406-24-000096/jnj-20240929.htm"
+    },
+    {
+      "ticker": "JNJ",
+      "form": "10-Q",
+      "date": "2024-07-25",
+      "path": "data/raw/JNJ/0000200406-24-000075/jnj-20240630.htm"
+    },
+    {
+      "ticker": "JNJ",
+      "form": "10-Q",
+      "date": "2024-05-01",
+      "path": "data/raw/JNJ/0000200406-24-000049/jnj-20240331.htm"
+    },
+    {
+      "ticker": "JNJ",
+      "form": "10-K",
+      "date": "2024-02-16",
+      "path": "data/raw/JNJ/0000200406-24-000013/jnj-20231231.htm"
+    },
+    {
+      "ticker": "PFE",
+      "form": "10-Q",
+      "date": "2024-11-04",
+      "path": "data/raw/PFE/0000078003-24-000191/pfe-20240929.htm"
+    },
+    {
+      "ticker": "PFE",
+      "form": "10-Q",
+      "date": "2024-08-05",
+      "path": "data/raw/PFE/0000078003-24-000166/pfe-20240630.htm"
+    },
+    {
+      "ticker": "PFE",
+      "form": "10-Q",
+      "date": "2024-05-08",
+      "path": "data/raw/PFE/0000078003-24-000107/pfe-20240331.htm"
+    },
+    {
+      "ticker": "PFE",
+      "form": "10-K",
+      "date": "2024-02-22",
+      "path": "data/raw/PFE/0000078003-24-000039/pfe-20231231.htm"
+    },
+    {
+      "ticker": "WMT",
+      "form": "10-Q",
+      "date": "2024-12-06",
+      "path": "data/raw/WMT/0000104169-24-000178/wmt-20241031.htm"
+    },
+    {
+      "ticker": "WMT",
+      "form": "10-Q",
+      "date": "2024-08-30",
+      "path": "data/raw/WMT/0000104169-24-000141/wmt-20240731.htm"
+    },
+    {
+      "ticker": "WMT",
+      "form": "10-Q",
+      "date": "2024-06-07",
+      "path": "data/raw/WMT/0000104169-24-000105/wmt-20240430.htm"
+    },
+    {
+      "ticker": "WMT",
+      "form": "10-K",
+      "date": "2024-03-15",
+      "path": "data/raw/WMT/0000104169-24-000056/wmt-20240131.htm"
+    },
+    {
+      "ticker": "PG",
+      "form": "10-Q",
+      "date": "2024-10-18",
+      "path": "data/raw/PG/0000080424-24-000113/pg-20240930.htm"
+    },
+    {
+      "ticker": "PG",
+      "form": "10-K",
+      "date": "2024-08-05",
+      "path": "data/raw/PG/0000080424-24-000083/pg-20240630.htm"
+    },
+    {
+      "ticker": "PG",
+      "form": "10-Q",
+      "date": "2024-04-19",
+      "path": "data/raw/PG/0000080424-24-000051/pg-20240331.htm"
+    },
+    {
+      "ticker": "PG",
+      "form": "10-Q",
+      "date": "2024-01-23",
+      "path": "data/raw/PG/0000080424-24-000018/pg-20231231.htm"
+    },
+    {
+      "ticker": "KO",
+      "form": "10-Q",
+      "date": "2024-10-24",
+      "path": "data/raw/KO/0000021344-24-000060/ko-20240927.htm"
+    },
+    {
+      "ticker": "KO",
+      "form": "10-Q",
+      "date": "2024-07-29",
+      "path": "data/raw/KO/0000021344-24-000044/ko-20240628.htm"
+    },
+    {
+      "ticker": "KO",
+      "form": "10-Q",
+      "date": "2024-05-02",
+      "path": "data/raw/KO/0000021344-24-000017/ko-20240329.htm"
+    },
+    {
+      "ticker": "KO",
+      "form": "10-K",
+      "date": "2024-02-20",
+      "path": "data/raw/KO/0000021344-24-000009/ko-20231231.htm"
+    },
+    {
+      "ticker": "XOM",
+      "form": "10-Q",
+      "date": "2024-11-04",
+      "path": "data/raw/XOM/0000034088-24-000068/xom-20240930.htm"
+    },
+    {
+      "ticker": "XOM",
+      "form": "10-Q",
+      "date": "2024-08-05",
+      "path": "data/raw/XOM/0000034088-24-000050/xom-20240630.htm"
+    },
+    {
+      "ticker": "XOM",
+      "form": "10-Q",
+      "date": "2024-04-29",
+      "path": "data/raw/XOM/0000034088-24-000029/xom-20240331.htm"
+    },
+    {
+      "ticker": "XOM",
+      "form": "10-K",
+      "date": "2024-02-28",
+      "path": "data/raw/XOM/0000034088-24-000018/xom-20231231.htm"
+    },
+    {
+      "ticker": "CVX",
+      "form": "10-Q",
+      "date": "2024-11-07",
+      "path": "data/raw/CVX/0000093410-24-000059/cvx-20240930.htm"
+    },
+    {
+      "ticker": "CVX",
+      "form": "10-Q",
+      "date": "2024-08-07",
+      "path": "data/raw/CVX/0000093410-24-000040/cvx-20240630.htm"
+    },
+    {
+      "ticker": "CVX",
+      "form": "10-Q",
+      "date": "2024-05-02",
+      "path": "data/raw/CVX/0000093410-24-000021/cvx-20240331.htm"
+    },
+    {
+      "ticker": "CVX",
+      "form": "10-K",
+      "date": "2024-02-26",
+      "path": "data/raw/CVX/0000093410-24-000013/cvx-20231231.htm"
+    },
+    {
+      "ticker": "TSLA",
+      "form": "10-Q",
+      "date": "2024-10-24",
+      "path": "data/raw/TSLA/0001628280-24-043486/tsla-20240930.htm"
+    },
+    {
+      "ticker": "TSLA",
+      "form": "10-Q",
+      "date": "2024-07-24",
+      "path": "data/raw/TSLA/0001628280-24-032662/tsla-20240630.htm"
+    },
+    {
+      "ticker": "TSLA",
+      "form": "10-Q",
+      "date": "2024-04-24",
+      "path": "data/raw/TSLA/0001628280-24-017503/tsla-20240331.htm"
+    },
+    {
+      "ticker": "TSLA",
+      "form": "10-K",
+      "date": "2024-01-29",
+      "path": "data/raw/TSLA/0001628280-24-002390/tsla-20231231.htm"
+    },
+    {
+      "ticker": "HD",
+      "form": "10-Q",
+      "date": "2024-11-19",
+      "path": "data/raw/HD/0000354950-24-000240/hd-20241027.htm"
+    },
+    {
+      "ticker": "HD",
+      "form": "10-Q",
+      "date": "2024-08-20",
+      "path": "data/raw/HD/0000354950-24-000201/hd-20240728.htm"
+    },
+    {
+      "ticker": "HD",
+      "form": "10-Q",
+      "date": "2024-05-21",
+      "path": "data/raw/HD/0000354950-24-000152/hd-20240428.htm"
+    },
+    {
+      "ticker": "HD",
+      "form": "10-K",
+      "date": "2024-03-13",
+      "path": "data/raw/HD/0000354950-24-000062/hd-20240128.htm"
+    }
+  ]
+}
