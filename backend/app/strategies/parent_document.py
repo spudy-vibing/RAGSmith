@@ -54,7 +54,7 @@ class ParentDocumentRAGStrategy(BaseRAGStrategy):
     def default_config(cls) -> dict:
         config = super().default_config()
         config.update({
-            "child_top_k": 10,
+            "child_top_k": 15,
             "final_top_k": 5,
         })
         return config
@@ -65,7 +65,7 @@ class ParentDocumentRAGStrategy(BaseRAGStrategy):
             {
                 "name": "child_top_k",
                 "type": "int",
-                "default": 10,
+                "default": 15,
                 "description": "Number of child chunks to retrieve initially",
                 "min_value": 5,
                 "max_value": 30,
@@ -123,18 +123,23 @@ class ParentDocumentRAGStrategy(BaseRAGStrategy):
             return []
 
         # Step 2: Extract parent_chunk_ids and deduplicate
-        # Keep the best child score per parent
+        # Keep the best child score per parent, and track child details
         parent_scores: dict[str, float] = {}
         parent_child_map: dict[str, list[str]] = {}
+        parent_best_child_text: dict[str, str] = {}
+        parent_ticker: dict[str, str] = {}
 
         for child in child_results:
-            parent_id = (child.get("metadata", {}) or {}).get("parent_chunk_id")
+            child_meta = child.get("metadata", {}) or {}
+            parent_id = child_meta.get("parent_chunk_id")
             if not parent_id:
                 continue
 
             score = child["score"]
             if parent_id not in parent_scores or score > parent_scores[parent_id]:
                 parent_scores[parent_id] = score
+                parent_best_child_text[parent_id] = child["text"]
+                parent_ticker[parent_id] = child_meta.get("ticker", "")
 
             parent_child_map.setdefault(parent_id, []).append(child["id"])
 
@@ -183,6 +188,9 @@ class ParentDocumentRAGStrategy(BaseRAGStrategy):
                     "role": "parent",
                     "matched_children": parent_child_map.get(parent_id, []),
                     "child_score": score,
+                    "child_count": parent.chunk_metadata.get("child_count", 0) if parent.chunk_metadata else 0,
+                    "matched_child_text": parent_best_child_text.get(parent_id, ""),
+                    "ticker": parent_ticker.get(parent_id, ""),
                 },
             ))
 
@@ -193,11 +201,11 @@ class ParentDocumentRAGStrategy(BaseRAGStrategy):
     ) -> tuple[str, dict[str, int]]:
         """Generate answer using LLM with parent chunk context."""
         context_text = "\n\n---\n\n".join([
-            f"[Source {i+1} (score: {chunk.score:.3f})]\n{chunk.text}"
+            f"[Source {i+1} (relevance: {chunk.score:.3f})]\n{chunk.text}"
             for i, chunk in enumerate(context)
         ])
 
-        prompt = f"""You are a helpful assistant analyzing SEC filings. Answer the question based ONLY on the provided context from SEC filings. The context consists of expanded parent passages that provide richer context around the most relevant sections.
+        prompt = f"""You are a helpful assistant analyzing SEC filings. Answer the question based ONLY on the provided context. Each source is an expanded passage from an SEC filing that contains content relevant to the question.
 
 If the context doesn't contain enough information to answer, say so.
 

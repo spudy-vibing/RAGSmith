@@ -1,7 +1,9 @@
 import { useState } from 'react'
-import { ChevronDown, ChevronUp, Clock, Coins, FileText, AlertCircle, ShieldCheck, Target, Search } from 'lucide-react'
+import { ChevronDown, ChevronUp, Clock, Coins, FileText, AlertCircle, ShieldCheck, Target, Search, GitBranch } from 'lucide-react'
 import type { StrategyResult } from '@/lib/api'
 import { cn } from '@/lib/utils'
+import { ChunkTree } from './ChunkTree'
+import { ChunkHighlighter, hasEnhancedMetadata } from './ChunkHighlighter'
 
 interface ResultCardProps {
   result: StrategyResult
@@ -10,6 +12,7 @@ interface ResultCardProps {
 export function ResultCard({ result }: ResultCardProps) {
   const [expanded, setExpanded] = useState(false)
   const [debugExpanded, setDebugExpanded] = useState(false)
+  const [treeExpanded, setTreeExpanded] = useState(false)
 
   const statusColors = {
     success: 'border-green-500 bg-green-50',
@@ -106,6 +109,27 @@ export function ResultCard({ result }: ResultCardProps) {
         )}
       </div>
 
+      {/* Parent-child tree for parent_document strategy */}
+      {result.retrieved_chunks && result.retrieved_chunks.some(c => c.metadata?.role === 'parent') && (
+        <>
+          <button
+            onClick={() => setTreeExpanded(!treeExpanded)}
+            className="w-full px-4 py-2 border-t flex items-center justify-between text-sm text-muted-foreground hover:bg-muted/50 transition-colors"
+          >
+            <span className="flex items-center gap-1">
+              <GitBranch className="h-4 w-4" />
+              Chunk Hierarchy
+            </span>
+            {treeExpanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+          </button>
+          {treeExpanded && (
+            <div className="p-4 border-t max-h-80 overflow-y-auto">
+              <ChunkTree chunks={result.retrieved_chunks} />
+            </div>
+          )}
+        </>
+      )}
+
       {/* Expandable chunks */}
       {result.retrieved_chunks && result.retrieved_chunks.length > 0 && (
         <>
@@ -122,21 +146,27 @@ export function ResultCard({ result }: ResultCardProps) {
           </button>
 
           {expanded && (
-            <div className="p-4 border-t space-y-3 max-h-64 overflow-y-auto">
-              {result.retrieved_chunks.map((chunk, index) => (
-                <div
-                  key={chunk.chunk_id}
-                  className="p-3 bg-muted/50 rounded-md text-sm"
-                >
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="font-medium">Chunk {index + 1}</span>
-                    <span className="text-xs text-muted-foreground">
-                      Score: {chunk.score.toFixed(3)}
-                    </span>
-                  </div>
-                  <p className="text-muted-foreground line-clamp-3">{chunk.text}</p>
+            <div className="p-4 border-t max-h-64 overflow-y-auto">
+              {hasEnhancedMetadata(result.retrieved_chunks, result.strategy_name) ? (
+                <ChunkHighlighter chunks={result.retrieved_chunks} strategyName={result.strategy_name} />
+              ) : (
+                <div className="space-y-3">
+                  {result.retrieved_chunks.map((chunk, index) => (
+                    <div
+                      key={chunk.chunk_id}
+                      className="p-3 bg-muted/50 rounded-md text-sm"
+                    >
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="font-medium">Chunk {index + 1}</span>
+                        <span className="text-xs text-muted-foreground">
+                          Score: {chunk.score.toFixed(3)}
+                        </span>
+                      </div>
+                      <p className="text-muted-foreground line-clamp-3">{chunk.text}</p>
+                    </div>
+                  ))}
                 </div>
-              ))}
+              )}
             </div>
           )}
         </>

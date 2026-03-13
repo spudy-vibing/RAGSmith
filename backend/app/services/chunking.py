@@ -248,39 +248,45 @@ class ChunkingService:
     def hierarchical_chunk(
         self,
         text: str,
-        small_chunk_size: int = 128,
+        small_chunk_size: int = 200,
         parent_chunk_size: int = 512,
     ) -> tuple[list[ChunkResult], list[ChunkResult]]:
         """
         Create hierarchical chunks (small for retrieval, large for context).
 
+        Uses sentence-aware splitting for both parent and child chunks so
+        boundaries align with sentence endings. Children are created from
+        each parent's text, preserving the parent-child mapping.
+
         Args:
             text: Text to chunk
-            small_chunk_size: Size of small/child chunks
-            parent_chunk_size: Size of parent chunks
+            small_chunk_size: Size of small/child chunks in tokens (default 200)
+            parent_chunk_size: Size of parent chunks in tokens (default 512)
 
         Returns:
             Tuple of (small_chunks, parent_chunks)
         """
-        # First create parent chunks
+        # Create parent chunks with meaningful overlap so topics aren't
+        # split right at a boundary
         parent_chunks = self.sentence_aware_chunk(
             text,
             chunk_size=parent_chunk_size,
-            chunk_overlap=50,
+            chunk_overlap=100,
         )
 
         for chunk in parent_chunks:
             chunk.chunk_type = ChunkType.HIERARCHICAL
 
-        # Then create small chunks from each parent
+        # Create child chunks from each parent using sentence-aware splitting
+        # so children are coherent sentences, not mid-sentence cuts
         small_chunks = []
         small_index = 0
 
         for parent_idx, parent in enumerate(parent_chunks):
-            child_chunks = self.fixed_size_chunk(
+            child_chunks = self.sentence_aware_chunk(
                 parent.text,
                 chunk_size=small_chunk_size,
-                chunk_overlap=20,
+                chunk_overlap=30,
             )
 
             for child in child_chunks:

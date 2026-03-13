@@ -1,7 +1,9 @@
-import { Clock, DollarSign, FileText, ChevronDown, ChevronUp, CheckCircle, XCircle, AlertCircle, ShieldCheck, Target } from 'lucide-react'
+import { Clock, DollarSign, FileText, ChevronDown, ChevronUp, CheckCircle, XCircle, AlertCircle, ShieldCheck, Target, GitBranch } from 'lucide-react'
 import { useState } from 'react'
 import type { StrategyResult } from '@/lib/api'
 import { cn } from '@/lib/utils'
+import { ChunkTree } from './ChunkTree'
+import { ChunkHighlighter, hasEnhancedMetadata } from './ChunkHighlighter'
 
 interface ComparisonGridProps {
   results: StrategyResult[]
@@ -55,7 +57,9 @@ function StatusIcon({ status }: { status: string }) {
 
 function ResultCard({ result }: { result: StrategyResult }) {
   const [showChunks, setShowChunks] = useState(false)
+  const [showTree, setShowTree] = useState(false)
   const chunks = result.retrieved_chunks || []
+  const hasParentChild = chunks.some(c => c.metadata?.role === 'parent')
 
   return (
     <div className="bg-card border rounded-lg overflow-hidden">
@@ -129,6 +133,27 @@ function ResultCard({ result }: { result: StrategyResult }) {
         )}
       </div>
 
+      {/* Parent-child tree for parent_document */}
+      {hasParentChild && (
+        <div className="border-t">
+          <button
+            onClick={() => setShowTree(!showTree)}
+            className="w-full px-4 py-2 flex items-center justify-between text-sm text-muted-foreground hover:bg-muted/50 transition-colors"
+          >
+            <span className="flex items-center gap-1">
+              <GitBranch className="h-4 w-4" />
+              Chunk Hierarchy
+            </span>
+            {showTree ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+          </button>
+          {showTree && (
+            <div className="px-4 pb-4 max-h-[400px] overflow-y-auto">
+              <ChunkTree chunks={chunks} />
+            </div>
+          )}
+        </div>
+      )}
+
       {/* Chunks toggle */}
       {chunks.length > 0 && (
         <div className="border-t">
@@ -141,26 +166,32 @@ function ResultCard({ result }: { result: StrategyResult }) {
           </button>
 
           {showChunks && (
-            <div className="px-4 pb-4 space-y-3 max-h-[400px] overflow-y-auto">
-              {chunks.map((chunk, idx) => (
-                <div
-                  key={chunk.chunk_id}
-                  className="p-3 bg-muted/30 rounded border text-sm"
-                >
-                  <div className="flex items-center justify-between mb-2 text-xs text-muted-foreground">
-                    <span>Chunk {idx + 1}</span>
-                    <span className="font-mono">Score: {chunk.score.toFixed(3)}</span>
-                  </div>
-                  <p className="text-sm whitespace-pre-wrap line-clamp-4">
-                    {chunk.text}
-                  </p>
-                  {chunk.section && (
-                    <div className="mt-2 text-xs text-muted-foreground">
-                      Section: {chunk.section}
+            <div className="px-4 pb-4 max-h-[400px] overflow-y-auto">
+              {hasEnhancedMetadata(chunks, result.strategy_name) ? (
+                <ChunkHighlighter chunks={chunks} strategyName={result.strategy_name} />
+              ) : (
+                <div className="space-y-3">
+                  {chunks.map((chunk, idx) => (
+                    <div
+                      key={chunk.chunk_id}
+                      className="p-3 bg-muted/30 rounded border text-sm"
+                    >
+                      <div className="flex items-center justify-between mb-2 text-xs text-muted-foreground">
+                        <span>Chunk {idx + 1}</span>
+                        <span className="font-mono">Score: {chunk.score.toFixed(3)}</span>
+                      </div>
+                      <p className="text-sm whitespace-pre-wrap line-clamp-4">
+                        {chunk.text}
+                      </p>
+                      {chunk.section && (
+                        <div className="mt-2 text-xs text-muted-foreground">
+                          Section: {chunk.section}
+                        </div>
+                      )}
                     </div>
-                  )}
+                  ))}
                 </div>
-              ))}
+              )}
             </div>
           )}
         </div>

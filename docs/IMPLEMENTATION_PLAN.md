@@ -8,7 +8,7 @@
 |-------|------|--------|------------|--------------|
 | 1 | Foundation & First Strategy | COMPLETE | Naive RAG | Query input + results |
 | 2 | Evaluation & Hybrid Search | COMPLETE | Hybrid Search | Strategy comparison |
-| 3 | Retrieval Enhancement | Not Started | Semantic, Parent Doc, Reranking, Multi-Query | Chunk visualization |
+| 3 | Retrieval Enhancement | COMPLETE | Semantic, Parent Doc, Reranking, Multi-Query | Chunk visualization |
 | 4 | Self-Corrective Strategies | Not Started | Self-RAG, CRAG | Iteration timeline |
 | 5 | Hierarchical Strategies | Not Started | RAPTOR, HyDE | Tree visualization |
 | 6 | Graph & Agentic | Not Started | GraphRAG, Agentic RAG | Agent flow |
@@ -51,12 +51,12 @@
 #### Phase 3: Retrieval Enhancement
 | Task | Status | Notes |
 |------|--------|-------|
-| 3.1 Semantic Chunking RAG | Not Started | |
-| 3.2 Parent Document Retrieval | Not Started | |
-| 3.3 Reranking RAG (cross-encoder) | Not Started | |
-| 3.4 Multi-Query RAG | Not Started | |
-| 3.5 ChunkTree visualization | Not Started | |
-| 3.6 ChunkHighlighter component | Not Started | |
+| 3.1 Semantic Chunking RAG | Done | Re-embeds top-20 → cosine groups → top-5 merged chunks |
+| 3.2 Parent Document Retrieval | Done | 128-tok children → Qdrant, 512-tok parents → PG; requires ingest_hierarchical.py |
+| 3.3 Reranking RAG (cross-encoder) | Done | cross-encoder/ms-marco-MiniLM-L-6-v2, singleton, ~80MB on first call |
+| 3.4 Multi-Query RAG | Done | LLM generates 2 variations → 3 parallel retrieves → RRF fusion |
+| 3.5 ChunkTree visualization | Done | Collapsible parent-child tree in ResultCard for parent_document |
+| 3.6 ChunkHighlighter component | Done | Score bars, rerank original/reranked comparison, group indicators |
 
 #### Phase 4: Self-Corrective Strategies
 | Task | Status | Notes |

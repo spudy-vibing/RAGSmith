@@ -195,6 +195,7 @@ class StrategyOrchestrator:
                             "score": c.score,
                             "document_id": c.document_id,
                             "section": c.section,
+                            "metadata": c.metadata,
                         }
                         for c in result.retrieved_chunks
                     ]

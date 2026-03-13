@@ -43,14 +43,14 @@ settings = get_settings()
 
 async def process_document(
     db: AsyncSession,
-    doc: Document,
+    doc_info: dict,
     chunker: ChunkingService,
     embedding_service: EmbeddingService,
     vector_store: VectorStoreService,
     embedding_model: str,
 ) -> dict:
     """Process a single document into hierarchical chunks."""
-    text = doc.processed_text or doc.raw_text
+    text = doc_info["text"]
     if not text:
         return {"parents": 0, "children": 0, "skipped": True}
 
@@ -65,22 +65,25 @@ async def process_document(
         return {"parents": 0, "children": 0, "skipped": True}
 
     # Create parent chunk records in PG (no embedding)
+    # Keep references so we can update child_count later (db.new won't work after flush)
     parent_ids = []
+    parent_db_chunks = []
     for i, pc in enumerate(parent_chunks):
         parent_id = str(uuid4())
         parent_ids.append(parent_id)
         db_chunk = Chunk(
             id=parent_id,
-            document_id=doc.id,
+            document_id=doc_info["id"],
             chunk_index=i,
             chunk_text=pc.text,
-            chunk_tokens=pc.token_count,
+            chunk_tokens=pc.tokens,
             chunk_type=ChunkType.HIERARCHICAL,
-            section_name=pc.section,
+            section_name=pc.section_name,
             embedding_id=None,  # Parents don't have embeddings
             chunk_metadata={"role": "parent", "child_count": 0},
         )
         db.add(db_chunk)
+        parent_db_chunks.append(db_chunk)
 
     # Flush to get parent IDs committed
     await db.flush()
@@ -96,12 +99,12 @@ async def process_document(
 
         db_chunk = Chunk(
             id=child_id,
-            document_id=doc.id,
+            document_id=doc_info["id"],
             chunk_index=sc.index,
             chunk_text=sc.text,
-            chunk_tokens=sc.token_count,
+            chunk_tokens=sc.tokens,
             chunk_type=ChunkType.HIERARCHICAL,
-            section_name=sc.section,
+            section_name=sc.section_name,
             parent_chunk_id=parent_id,
             chunk_metadata={"role": "child", "parent_chunk_id": parent_id},
         )
@@ -115,11 +118,11 @@ async def process_document(
     child_ids = [c.id for c in child_db_chunks]
     metadatas = [
         {
-            "document_id": doc.id,
+            "document_id": doc_info["id"],
             "section": c.section_name,
             "parent_chunk_id": c.parent_chunk_id,
-            "ticker": doc.ticker,
-            "filing_type": doc.filing_type.value,
+            "ticker": doc_info["ticker"],
+            "filing_type": doc_info["filing_type"],
         }
         for c in child_db_chunks
     ]
@@ -136,17 +139,13 @@ async def process_document(
         chunk.embedding_id = eid
         db.add(chunk)
 
-    # Update parent child counts
-    for i, pid in enumerate(parent_ids):
+    # Update parent child counts using kept references
+    for i, parent_chunk in enumerate(parent_db_chunks):
         count = sum(
             1 for sc in small_chunks
             if (sc.metadata or {}).get("parent_index", 0) == i
         )
-        # Update metadata in the already-added chunk
-        for obj in db.new:
-            if hasattr(obj, 'id') and obj.id == pid:
-                obj.chunk_metadata = {"role": "parent", "child_count": count}
-                break
+        parent_chunk.chunk_metadata = {"role": "parent", "child_count": count}
 
     await db.flush()
 
@@ -211,27 +210,39 @@ async def main():
         result = await db.execute(query)
         documents = result.scalars().all()
 
-        logger.info(f"Found {len(documents)} documents to process")
+        # Pre-extract document info to avoid lazy-loading issues after commit/rollback
+        doc_infos = [
+            {
+                "id": doc.id,
+                "ticker": doc.ticker,
+                "filing_type": doc.filing_type.value,
+                "filing_date": doc.filing_date,
+                "text": doc.processed_text or doc.raw_text,
+            }
+            for doc in documents
+        ]
 
-        for i, doc in enumerate(documents):
+        logger.info(f"Found {len(doc_infos)} documents to process")
+
+        for i, doc_info in enumerate(doc_infos):
             # Skip if already has hierarchical chunks
             if args.skip_existing:
                 existing = await db.execute(
                     select(func.count(Chunk.id)).where(
-                        Chunk.document_id == doc.id,
+                        Chunk.document_id == doc_info["id"],
                         Chunk.chunk_type == ChunkType.HIERARCHICAL,
                     )
                 )
                 if existing.scalar() > 0:
-                    logger.info(f"  Skipping {doc.ticker} {doc.filing_type.value} (already has hierarchical chunks)")
+                    logger.info(f"  Skipping {doc_info['ticker']} {doc_info['filing_type']} (already has hierarchical chunks)")
                     skipped_docs += 1
                     continue
 
-            logger.info(f"[{i+1}/{len(documents)}] Processing {doc.ticker} {doc.filing_type.value} {doc.filing_date}...")
+            logger.info(f"[{i+1}/{len(doc_infos)}] Processing {doc_info['ticker']} {doc_info['filing_type']} {doc_info['filing_date']}...")
 
             try:
                 stats = await process_document(
-                    db, doc, chunker, embedding_service, vector_store, embedding_model
+                    db, doc_info, chunker, embedding_service, vector_store, embedding_model
                 )
 
                 if stats["skipped"]:
@@ -249,7 +260,7 @@ async def main():
                 await db.commit()
 
             except Exception as e:
-                logger.error(f"  Error processing {doc.ticker}: {e}")
+                logger.error(f"  Error processing {doc_info['ticker']}: {e}")
                 await db.rollback()
 
     elapsed = time.time() - start_time

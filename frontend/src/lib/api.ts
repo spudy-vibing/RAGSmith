@@ -25,6 +25,7 @@ export interface RetrievedChunk {
   score: number
   document_id?: string
   section?: string
+  metadata?: Record<string, unknown>
 }
 
 export interface StrategyResult {
